@@ -20,3 +20,6 @@ databaseChangeLog:
   - include:
       file: changes/007-create_app_users.yaml
       relativeToChangelogFile: true
+  - include:
+      file: changes/008-create_customers_cache.yaml
+      relativeToChangelogFile: true

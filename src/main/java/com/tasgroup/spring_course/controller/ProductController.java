@@ -1,7 +1,10 @@
 package com.tasgroup.spring_course.controller;
 
+import com.tasgroup.spring_course.controller.model.Product2Request;
+import com.tasgroup.spring_course.controller.model.Product2Response;
 import com.tasgroup.spring_course.controller.model.ProductRequest;
 import com.tasgroup.spring_course.controller.model.ProductResponse;
+import com.tasgroup.spring_course.service.Product2Service;
 import com.tasgroup.spring_course.service.ProductService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;

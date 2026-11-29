@@ -1,5 +1,7 @@
 package com.tasgroup.spring_course.service.mapper;
 
+import com.tasgroup.spring_course.controller.model.Product2Request;
+import com.tasgroup.spring_course.controller.model.Product2Response;
 import com.tasgroup.spring_course.controller.model.ProductRequest;
 import com.tasgroup.spring_course.controller.model.ProductResponse;
 import com.tasgroup.spring_course.repository.model.ProductDocument;

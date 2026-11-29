@@ -51,7 +51,6 @@ public class ProductService {
 
     public ProductResponse findById(String id) {
 
-
         ProductDocument document = repository.findById(id)
                 .orElseThrow(() ->
                         new ResponseStatusException(
@@ -60,8 +59,6 @@ public class ProductService {
                                         id
                         )
                 );
-
-
         return mapper.toResponse(document);
     }
 
