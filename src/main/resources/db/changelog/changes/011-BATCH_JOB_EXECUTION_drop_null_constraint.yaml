@@ -1,0 +1,14 @@
+
+databaseChangeLog:
+  - changeSet:
+      id: 011-BATCH_JOB_EXECUTION_drop_null_constraint.yaml
+      author: simoneg
+      changes:
+        - dropNotNullConstraint:
+            tableName: BATCH_JOB_EXECUTION
+            columnName: START_TIME
+            columnDataType: TIMESTAMP
+        - dropNotNullConstraint:
+            tableName: BATCH_JOB_EXECUTION
+            columnName: END_TIME
+            columnDataType: TIMESTAMP

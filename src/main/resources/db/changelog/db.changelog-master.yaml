@@ -23,3 +23,12 @@ databaseChangeLog:
   - include:
       file: changes/008-create_customers_cache.yaml
       relativeToChangelogFile: true
+  - include:
+      file: changes/009-create_spring_batch_metadata.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: changes/010-add_product_external_code.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: changes/011-BATCH_JOB_EXECUTION_drop_null_constraint.yaml
+      relativeToChangelogFile: true
