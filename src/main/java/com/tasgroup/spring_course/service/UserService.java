@@ -46,7 +46,7 @@ public class UserService {
 
             log.error("User '{}' è gia presente nel db", createUserDto.getUsername());
 
-            throw new MyAppException("Username: " + createUserDto.getUsername() + " non è disponibile", HttpStatus.BAD_REQUEST);
+            throw new MyAppException("Username: " + createUserDto.getUsername() + " non è disponibile", HttpStatus.CONFLICT);
         } else {
 
             userRepository.save(userEntityInsert);

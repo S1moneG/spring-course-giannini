@@ -3,11 +3,13 @@ package com.tasgroup.spring_course.service;
 import com.tasgroup.spring_course.controller.model.CreateOrdineRequest;
 import com.tasgroup.spring_course.controller.model.CreateOrdineResponse;
 import com.tasgroup.spring_course.controller.model.GetOrdineResponse;
+import com.tasgroup.spring_course.controller.model.PatchOrdineResponse;
 import com.tasgroup.spring_course.exception.MyAppException;
 import com.tasgroup.spring_course.repository.OrdiniRepository;
 import com.tasgroup.spring_course.repository.model.OrdineEntity;
 import com.tasgroup.spring_course.service.mapper.CreateOrdineMapper;
 import com.tasgroup.spring_course.service.mapper.GetOrdineMapper;
+import com.tasgroup.spring_course.service.mapper.PatchOrdineMapper;
 import com.tasgroup.spring_course.utils.enumerations.OrdineStato;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -25,6 +27,7 @@ public class OrdiniService {
 
     private final CreateOrdineMapper createOrdineMapper;
     private final GetOrdineMapper getOrdineMapper;
+    private final PatchOrdineMapper patchOrdineMapper;
     private final OrdiniRepository ordiniRepository;
 
     public CreateOrdineResponse createOrdine(@Valid CreateOrdineRequest createOrdineRequest) {
@@ -75,7 +78,7 @@ public class OrdiniService {
         return ordiniResponse;
     }
 
-    public GetOrdineResponse patchOrdineStato(Long id, String newStatoString) {
+    public PatchOrdineResponse patchOrdineStato(Long id, String newStatoString) {
         OrdineStato newStato = null;
         try {
             if (!OrdineStato.valueOf(newStatoString).equals(OrdineStato.RICEVUTO)){
@@ -110,12 +113,12 @@ public class OrdiniService {
         }
     }
 
-    public GetOrdineResponse executeUpdateOrdineStato(OrdineEntity ordineEntity, OrdineStato newStato, Long id) {
+    public PatchOrdineResponse executeUpdateOrdineStato(OrdineEntity ordineEntity, OrdineStato newStato, Long id) {
         ordineEntity.setStato(newStato);
         ordiniRepository.save(ordineEntity);
         OrdineEntity updatedEntity = ordiniRepository.findById(id).orElseThrow(() -> new MyAppException("Ordine con id: " + id + " non trovato in seguito al update", HttpStatus.NOT_FOUND));
 
-        return getOrdineMapper.getOrdineResponseMapper(updatedEntity);
+        return patchOrdineMapper.patchOrdineResponseMapper(updatedEntity);
     }
 
     public List<OrdineEntity.OrdineStatoCountProjection> getStatisticheOrdineByStato() {
