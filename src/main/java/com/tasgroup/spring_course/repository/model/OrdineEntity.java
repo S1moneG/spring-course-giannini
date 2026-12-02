@@ -7,6 +7,8 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Table(name = "ordini")
@@ -22,47 +24,6 @@ public class OrdineEntity {
     @Size(min = 20, max = 30)
     private String codiceOrdine;
 
-    @Column(nullable = false, length = 50)
-    @Size(min = 2, max = 50)
-    private String nomeCliente;
-
-    @Column(nullable = false, length = 50)
-    @Size(min = 2, max = 50)
-    private String cognomeCliente;
-
-    @Column(nullable = false)
-    @Email
-    private String emailCliente;
-
-    @Column(length = 20)
-    @Size(max = 20)
-    private String telefonoCliente;
-
-    @Column(nullable = false, length = 120)
-    @Size(min = 5, max = 120)
-    private String indirizzoSpedizione;
-
-    @Column(nullable = false, length = 50)
-    @Size(min = 2, max = 50)
-    private String cittaSpedizione;
-
-    @Column(nullable = false, length = 5)
-    @Pattern(regexp = "^[0-9]{5}$")
-    private String cap;
-
-    @Column(nullable = false, length = 80)
-    @Size(min = 2, max = 80)
-    private String prodotto;
-
-    @Column(nullable = false)
-    @Min(value = 1)
-    @Max(value = 999)
-    private int quantita;
-
-    @Column(nullable = false)
-    @Positive
-    private double prezzoUnitario;
-
     @Column(nullable = false)
     @Positive
     private double totale;
@@ -73,6 +34,13 @@ public class OrdineEntity {
 
     @Column(nullable = false)
     private LocalDateTime dataOrdine;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "cliente_id")
+    private ClienteEntity cliente;
+
+    @OneToMany(mappedBy = "ordine", cascade = CascadeType.ALL, orphanRemoval = true)
+    List<RigaOrdine> righeOrdine = new ArrayList<>();
 
     public interface OrdineStatoCountProjection {
         OrdineStato getStato();
