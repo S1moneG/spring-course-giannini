@@ -1,0 +1,56 @@
+package com.tasgroup.spring_course.service;
+
+import com.tasgroup.spring_course.controller.model.CreateClienteRequest;
+import com.tasgroup.spring_course.controller.model.GetClienteResponse;
+import com.tasgroup.spring_course.exception.MyAppException;
+import com.tasgroup.spring_course.repository.ClienteRepository;
+import com.tasgroup.spring_course.repository.model.ClienteEntity;
+import com.tasgroup.spring_course.service.mapper.ClienteMapper;
+import lombok.AllArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.stereotype.Service;
+
+import java.util.ArrayList;
+import java.util.List;
+
+@Service
+@AllArgsConstructor
+@Slf4j
+public class ClienteService {
+
+    private final ClienteRepository clienteRepository;
+    private final ClienteMapper clienteMapper;
+
+    public void createCliente(CreateClienteRequest request) {
+        ClienteEntity clienteEntity = clienteMapper.createRequestToEntity(request);
+        clienteRepository.save(clienteEntity);
+
+        if(clienteRepository.findByEmail(clienteEntity.getEmail()).isEmpty()) {
+            log.error("Errore nel recuperare il cliente creato tramite la seguente request: {}", request);
+            throw new MyAppException(
+                    "Errore nel salvataggio del cliente nel db", HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+    }
+
+    public GetClienteResponse getClienteById(Long id) {
+        ClienteEntity clienteEntity = clienteRepository.findById(id).orElseThrow(
+                ()-> new MyAppException(
+                        "Cliente con id: " + id + " non è esiste",
+                        HttpStatus.NOT_FOUND)
+        );
+
+        return clienteMapper.entityToResponse(clienteEntity);
+    }
+
+    public List<GetClienteResponse> getClienti() {
+        List<ClienteEntity> clienteEntityList = clienteRepository.findAll();
+        List<GetClienteResponse> clienteResponseList = new ArrayList<>();
+        for (ClienteEntity clienteEntity : clienteEntityList) {
+            GetClienteResponse clienteResponse = clienteMapper.entityToResponse(clienteEntity);
+            clienteResponseList.add(clienteResponse);
+        }
+        return clienteResponseList;
+    }
+}
