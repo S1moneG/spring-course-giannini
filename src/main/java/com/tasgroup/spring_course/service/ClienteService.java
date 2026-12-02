@@ -11,6 +11,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -23,6 +24,7 @@ public class ClienteService {
     private final ClienteRepository clienteRepository;
     private final ClienteMapper clienteMapper;
 
+    @Transactional
     public void createCliente(CreateClienteRequest request) {
         ClienteEntity clienteEntity = clienteMapper.createRequestToEntity(request);
         clienteRepository.save(clienteEntity);
@@ -34,6 +36,7 @@ public class ClienteService {
         }
     }
 
+    @Transactional(readOnly = true)
     public GetClienteResponse getClienteById(Long id) {
         ClienteEntity clienteEntity = clienteRepository.findById(id).orElseThrow(
                 ()-> new MyAppException(
@@ -44,6 +47,7 @@ public class ClienteService {
         return clienteMapper.entityToResponse(clienteEntity);
     }
 
+    @Transactional(readOnly = true)
     public List<GetClienteResponse> getClienti() {
         List<ClienteEntity> clienteEntityList = clienteRepository.findAll();
         List<GetClienteResponse> clienteResponseList = new ArrayList<>();
