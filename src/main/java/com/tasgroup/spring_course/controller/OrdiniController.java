@@ -2,8 +2,8 @@ package com.tasgroup.spring_course.controller;
 
 import com.tasgroup.spring_course.controller.Interfaces.OrdiniApi;
 import com.tasgroup.spring_course.controller.model.CreateOrdineRequest;
-import com.tasgroup.spring_course.controller.model.CreateOrdineResponse;
 import com.tasgroup.spring_course.controller.model.GetOrdineResponse;
+import com.tasgroup.spring_course.controller.model.PatchOrdineRequest;
 import com.tasgroup.spring_course.controller.model.PatchOrdineResponse;
 import com.tasgroup.spring_course.repository.model.OrdineEntity;
 import com.tasgroup.spring_course.service.OrdiniService;
@@ -29,8 +29,8 @@ public class OrdiniController implements OrdiniApi {
 
     @Override
     @PostMapping("/ordini")
-    public ResponseEntity<CreateOrdineResponse> postOrdine(@Valid @RequestBody CreateOrdineRequest createOrdineRequest) {
-        CreateOrdineResponse createOrdineResponse = ordiniService.createOrdine(createOrdineRequest);
+    public ResponseEntity<GetOrdineResponse> postOrdine(@Valid @RequestBody CreateOrdineRequest createOrdineRequest) {
+        GetOrdineResponse createOrdineResponse = ordiniService.createOrdine(createOrdineRequest);
         return new ResponseEntity<>(createOrdineResponse, HttpStatus.CREATED);
     }
 
@@ -50,8 +50,8 @@ public class OrdiniController implements OrdiniApi {
 
     @Override
     @PatchMapping("/ordini/{id}/stato")
-    public ResponseEntity<PatchOrdineResponse> patchOrdineStato(@PathVariable Long id, @RequestBody String newStato) {
-        PatchOrdineResponse ordineResponse = ordiniService.patchOrdineStato(id, newStato);
+    public ResponseEntity<GetOrdineResponse> patchOrdineStato(@PathVariable Long id, @RequestBody PatchOrdineRequest request) {
+        GetOrdineResponse ordineResponse = ordiniService.patchOrdineStato(id, request);
         return new ResponseEntity<>(ordineResponse, HttpStatus.OK);
     }
 

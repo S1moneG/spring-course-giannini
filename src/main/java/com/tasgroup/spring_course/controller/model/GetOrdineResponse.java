@@ -7,9 +7,11 @@ import jakarta.validation.constraints.NotNull;
 import lombok.Data;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Data
 public class GetOrdineResponse {
+
     @Schema(
             description = "Id del ordine creato",
             example = "1",
@@ -37,99 +39,84 @@ public class GetOrdineResponse {
     private LocalDateTime dataOrdine;
 
     @Schema(
-            description = "Nome del cliente",
-            example = "Luigi",
-            requiredMode = Schema.RequiredMode.REQUIRED
-    )
-    @NotBlank
-    private String nomeCliente;
-
-    @Schema(
-            description = "Cognome del cliente",
-            example = "Verdi",
-            requiredMode = Schema.RequiredMode.REQUIRED
-    )
-    @NotBlank
-    private String cognomeCliente;
-
-    @Schema(
-            description = "Email del cliente",
-            example = "simo.g@gmail.com",
-            requiredMode = Schema.RequiredMode.REQUIRED,
-            type = "string",
-            format = "email"
-    )
-    @NotBlank
-    private String emailCliente;
-
-    @Schema(
-            description = "Telefono del cliente",
-            example = "3455567833"
-    )
-    @NotNull
-    private String telefonoCliente;
-
-    @Schema(
-            description = "Via dove spedire l'ordine",
-            example = "Via Vittorio 25",
-            requiredMode = Schema.RequiredMode.REQUIRED
-    )
-    @NotBlank
-    private String indirizzoSpedizione;
-
-    @Schema(
-            description = "Citta dove spedire l'ordine",
-            example = "Milano",
-            requiredMode = Schema.RequiredMode.REQUIRED
-    )
-    @NotBlank
-    private String cittaSpedizione;
-
-    @Schema(
-            description = "Cap della citta",
-            example = "20019",
-            requiredMode = Schema.RequiredMode.REQUIRED
-    )
-    @NotBlank
-    private String cap;
-
-    @Schema(
-            description = "Nome del prodotto",
-            example = "Acqua Sant'Anna",
-            requiredMode = Schema.RequiredMode.REQUIRED
-    )
-    @NotBlank
-    private String prodotto;
-
-    @Schema(
-            description = "Quantita del prodotto",
-            example = "1",
-            requiredMode = Schema.RequiredMode.REQUIRED
-    )
-    @NotBlank
-    private int quantita;
-
-    @Schema(
-            description = "Prezzo del singolo prodotto",
-            example = "20.00",
-            requiredMode = Schema.RequiredMode.REQUIRED
-    )
-    @NotBlank
-    private double prezzoUnitario;
-
-    @Schema(
-            description = "Prezzo totale del ordine",
-            example = "101.1",
-            requiredMode = Schema.RequiredMode.REQUIRED
-    )
-    @NotBlank
-    private double totale;
-
-    @Schema(
-            description = "Stato del ordine, valori possibili: RICEVUTO, IN_LAVORAZIONE, SPEDITO, ANNULLATO",
+            description = "Stato del ordine",
             example = "RICEVUTO",
             requiredMode = Schema.RequiredMode.REQUIRED
     )
-    @NotBlank
+    @NotNull
     private OrdineStato stato;
+
+    @Schema(
+            description = "Totale costo del ordine",
+            example = "RICEVUTO",
+            requiredMode = Schema.RequiredMode.REQUIRED
+    )
+    @NotNull
+    private double totale;
+
+    private Cliente cliente;
+
+    private List<RigaOrdine> prodotti;
+
+    @Data
+    public static class RigaOrdine {
+        @Schema(
+                description = "Id del prodotto",
+                example = "1",
+                requiredMode = Schema.RequiredMode.REQUIRED
+        )
+        private Long prodottoId;
+
+        @Schema(
+                description = "Nome del prodotto",
+                example = "Poco X3",
+                requiredMode = Schema.RequiredMode.REQUIRED
+        )
+        private String nome;
+
+        @Schema(
+                description = "Quantita del prodotto",
+                example = "1",
+                requiredMode = Schema.RequiredMode.REQUIRED
+        )
+        private int quantita;
+
+        @Schema(
+                description = "Prezzo di un singolo prodotto",
+                example = "1.00",
+                requiredMode = Schema.RequiredMode.REQUIRED
+        )
+        private double prezzoUnitario;
+
+        @Schema(
+                description = "Prezzo totale di una riga",
+                example = "99.00",
+                requiredMode = Schema.RequiredMode.REQUIRED
+        )
+        private double totaleRiga;
+    }
+
+    @Data
+    public static class Cliente {
+        @Schema(
+                description = "Id del cliente che ha creato l'ordine",
+                example = "1",
+                requiredMode = Schema.RequiredMode.REQUIRED
+        )
+        private Long Id;
+
+        @Schema(
+                description = "Nome del cliente",
+                example = "Poco X3",
+                requiredMode = Schema.RequiredMode.REQUIRED
+        )
+        private String nome;
+
+        @Schema(
+                description = "Cognome del cliente",
+                example = "1",
+                requiredMode = Schema.RequiredMode.REQUIRED
+        )
+        private String cognome;
+    }
 }

@@ -5,113 +5,47 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.*;
 import lombok.Data;
 
+import java.util.List;
+
 @Data
 @JsonIgnoreProperties(ignoreUnknown = false)
 public class CreateOrdineRequest {
 
     @Schema(
-            description = "Nome del cliente",
-            example = "Luigi",
-            requiredMode = Schema.RequiredMode.REQUIRED,
-            minLength = 2,
-            maxLength = 50
-    )
-    @NotBlank(message = "il campo nomeCliente è mandatorio")
-    @Size(min = 2, max = 50, message = "nomeCliente deve avere lunghezza compresa tra 2-50")
-    private String nomeCliente;
-
-    @Schema(
-            description = "Cognome del cliente",
-            example = "Verdi",
-            requiredMode = Schema.RequiredMode.REQUIRED,
-            minLength = 2,
-            maxLength = 50
-    )
-    @NotBlank(message = "il campo cognomeCliente è mandatorio")
-    @Size(min = 2, max = 50, message = "cognomeCliente deve avere lunghezza compresa tra 2-50")
-    private String cognomeCliente;
-
-    @Schema(
-            description = "Email del cliente",
-            example = "simo.g@gmail.com",
-            requiredMode = Schema.RequiredMode.REQUIRED,
-            maxLength = 100
-    )
-    @NotBlank(message = "il campo emailCliente è mandatorio")
-    @Email(message = "email inserita non è valida")
-    @Size(max = 100, message = "emailCliente può avere lunghezza massima 100")
-    private String emailCliente;
-
-    @Schema(
-            description = "Telefono del cliente",
-            example = "3455567833",
-            maxLength = 20
-    )
-    @Size(max = 20, message = "telefonoCliente può avere lunghezza massima 20")
-    private String telefonoCliente;
-
-    @Schema(
-            description = "Via dove spedire l'ordine",
-            example = "Via Vittorio 25",
-            requiredMode = Schema.RequiredMode.REQUIRED,
-            minLength = 5,
-            maxLength = 120
-    )
-    @NotBlank(message = "il campo indirizzoSpedizione è mandatorio")
-    @Size(min = 5, max = 120, message = "indirizzoSpedizione deve avere lunghezza compresa tra 5-120")
-    private String indirizzoSpedizione;
-
-    @Schema(
-            description = "Citta dove spedire l'ordine",
-            example = "Milano",
-            requiredMode = Schema.RequiredMode.REQUIRED,
-            minLength = 2,
-            maxLength = 50
-    )
-    @NotBlank(message = "il campo cittaSpedizione è mandatorio")
-    @Size(min = 2, max = 50, message = "cittaSpedizione deve avere lunghezza compresa tra 2-50")
-    private String cittaSpedizione;
-
-    @Schema(
-            description = "Cap della citta",
-            example = "20019",
+            description = "Id del cliente a cui associare l'ordine",
+            example = "1",
             requiredMode = Schema.RequiredMode.REQUIRED
     )
-    @NotBlank(message = "il campo cap è mandatorio")
-    @Pattern(regexp = "^[0-9]{5}$", message = "cap inserito non è valido")
-    private String cap;
+    @NotNull(message = "il campo clienteId è mandatorio")
+    private Long clienteId;
 
     @Schema(
-            description = "Nome del prodotto",
-            example = "Acqua Sant'Anna",
-            requiredMode = Schema.RequiredMode.REQUIRED,
-            minLength = 2,
-            maxLength = 80
+            description = "Lista prodotti da inserire nel ordine",
+            example = "1",
+            requiredMode = Schema.RequiredMode.REQUIRED
     )
-    @NotBlank(message = "il campo prodotto è mandatorio")
-    @Size(min = 2, max = 80, message = "prodotto deve avere lunghezza compresa tra 2-80")
-    private String prodotto;
+    @NotNull(message = "il campo prodotti è mandatorio")
+    private List<Prodotto> prodotti;
 
-    @Schema(
-            description = "Citta dove spedire l'ordine",
-            example = "Milano",
-            requiredMode = Schema.RequiredMode.REQUIRED,
-            minimum = "1",
-            maximum = "999"
-    )
-    @NotNull(message = "il campo quantita è mandatorio")
-    @Min(value = 1, message = "quantita non può essere inferiore di 1")
-    @Max(value = 999, message = "quantita non può essere superiore di 999")
-    private int quantita;
+    @Data
+    public static class Prodotto {
+        @Schema(
+                description = "Id del prodotto",
+                example = "1",
+                requiredMode = Schema.RequiredMode.REQUIRED
+        )
+        @NotNull(message = "il campo prodotti.prodottoId è mandatorio")
+        private Long prodottoId;
 
-    @Schema(
-            description = "Citta dove spedire l'ordine",
-            example = "Milano",
-            requiredMode = Schema.RequiredMode.REQUIRED,
-            minimum = "0.01"
-    )
-    @NotNull(message = "il campo prezzoUnitario è mandatorio")
-    @Positive(message = "prezzoUnitario deve avere un valore positivo")
-    private double prezzoUnitario;
+        @Schema(
+                description = "Quantita del prodotto per singolo ordine",
+                example = "99",
+                requiredMode = Schema.RequiredMode.REQUIRED,
+                minimum = "1",
+                maximum = "99"
+        )
+        @NotNull(message = "il campo prodotto.quantita è mandatorio")
+        private int quantita;
+    }
 
 }

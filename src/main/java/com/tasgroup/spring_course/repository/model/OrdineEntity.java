@@ -42,6 +42,11 @@ public class OrdineEntity {
     @OneToMany(mappedBy = "ordine", cascade = CascadeType.ALL, orphanRemoval = true)
     List<RigaOrdine> righeOrdine = new ArrayList<>();
 
+    public void addRigaOrdine(RigaOrdine rigaOrdine) {
+        righeOrdine.add(rigaOrdine);
+        rigaOrdine.setOrdine(this);
+    }
+
     public interface OrdineStatoCountProjection {
         OrdineStato getStato();
         Long getNumeroOrdini();

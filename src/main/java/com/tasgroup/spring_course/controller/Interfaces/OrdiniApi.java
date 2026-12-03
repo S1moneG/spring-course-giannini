@@ -2,8 +2,8 @@ package com.tasgroup.spring_course.controller.Interfaces;
 
 import com.tasgroup.spring_course.controller.advice.model.ApiErrorResponse;
 import com.tasgroup.spring_course.controller.model.CreateOrdineRequest;
-import com.tasgroup.spring_course.controller.model.CreateOrdineResponse;
 import com.tasgroup.spring_course.controller.model.GetOrdineResponse;
+import com.tasgroup.spring_course.controller.model.PatchOrdineRequest;
 import com.tasgroup.spring_course.controller.model.PatchOrdineResponse;
 import com.tasgroup.spring_course.repository.model.OrdineEntity;
 import com.tasgroup.spring_course.utils.enumerations.OrdineStato;
@@ -54,7 +54,7 @@ public interface OrdiniApi {
                                                 }
                                             """
                                     ),
-                                    schema = @Schema(implementation = CreateOrdineResponse.class)
+                                    schema = @Schema(implementation = GetOrdineResponse.class)
                             )
                     ),
                     @ApiResponse(
@@ -78,7 +78,7 @@ public interface OrdiniApi {
                     )
             }
     )
-    ResponseEntity<CreateOrdineResponse> postOrdine(@Valid @RequestBody CreateOrdineRequest createOrdineRequest);
+    ResponseEntity<GetOrdineResponse> postOrdine(@Valid @RequestBody CreateOrdineRequest createOrdineRequest);
 
 
 
@@ -362,7 +362,7 @@ public interface OrdiniApi {
                     )
             }
     )
-    ResponseEntity<PatchOrdineResponse> patchOrdineStato(
+    ResponseEntity<GetOrdineResponse> patchOrdineStato(
             @Parameter(
                     description = "Id del ordine da aggiornare",
                     example = "1",
@@ -383,7 +383,7 @@ public interface OrdiniApi {
                             )
                     )
             )
-            @RequestBody String newStato
+            @RequestBody PatchOrdineRequest request
     );
 
 
