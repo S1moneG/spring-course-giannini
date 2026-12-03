@@ -2,9 +2,11 @@ package com.tasgroup.spring_course.controller;
 
 import com.tasgroup.spring_course.controller.Interfaces.OrdiniApi;
 import com.tasgroup.spring_course.controller.model.CreateOrdineRequest;
+import com.tasgroup.spring_course.controller.model.GetOrdineHistoryResponse;
 import com.tasgroup.spring_course.controller.model.GetOrdineResponse;
 import com.tasgroup.spring_course.controller.model.PatchOrdineRequest;
 import com.tasgroup.spring_course.repository.model.OrdineEntity;
+import com.tasgroup.spring_course.service.OrdineHistoryService;
 import com.tasgroup.spring_course.service.OrdiniService;
 import com.tasgroup.spring_course.utils.enumerations.OrdineStato;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -25,6 +27,9 @@ public class OrdiniController implements OrdiniApi {
 
     @Autowired
     private final OrdiniService ordiniService;
+
+    @Autowired
+    private final OrdineHistoryService ordineHistoryService;
 
     @Override
     @PostMapping
@@ -66,5 +71,12 @@ public class OrdiniController implements OrdiniApi {
     public ResponseEntity<List<GetOrdineResponse>> getOrdiniCliente(@PathVariable Long clienteId){
         List<GetOrdineResponse> ordineStatoCountProjection = ordiniService.getOrdiniCliente(clienteId);
         return new ResponseEntity<>(ordineStatoCountProjection, HttpStatus.OK);
+    }
+
+    @Override
+    @GetMapping("/{id}/storico")
+    public ResponseEntity<List<GetOrdineHistoryResponse>> getOrdineHistory(Long id) {
+        List<GetOrdineHistoryResponse> getOrdineHistoryResponses = ordineHistoryService.getOrdineHistory(id);
+        return new ResponseEntity<>(getOrdineHistoryResponses, HttpStatus.OK);
     }
 }

@@ -2,6 +2,7 @@ package com.tasgroup.spring_course.controller.Interfaces;
 
 import com.tasgroup.spring_course.controller.advice.model.ApiErrorResponse;
 import com.tasgroup.spring_course.controller.model.CreateOrdineRequest;
+import com.tasgroup.spring_course.controller.model.GetOrdineHistoryResponse;
 import com.tasgroup.spring_course.controller.model.GetOrdineResponse;
 import com.tasgroup.spring_course.controller.model.PatchOrdineRequest;
 import com.tasgroup.spring_course.repository.model.OrdineEntity;
@@ -426,4 +427,6 @@ public interface OrdiniApi {
     ResponseEntity<List<OrdineEntity.OrdineStatoCountProjection>> getSatisticheOrdineByStato();
 
     ResponseEntity<List<GetOrdineResponse>> getOrdiniCliente(@PathVariable Long clienteId);
+
+    ResponseEntity<List<GetOrdineHistoryResponse>> getOrdineHistory(@PathVariable Long id);
 }

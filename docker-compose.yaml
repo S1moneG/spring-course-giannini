@@ -2,6 +2,7 @@ services:
   db:
     image: postgres:16
 
+    container_name: spring-course-postgres
     environment:
       POSTGRES_DB: local_db_spring_course
       POSTGRES_USER: simoneg
@@ -13,9 +14,9 @@ services:
     volumes:
       - dati-local_db_spring_course:/var/lib/postgresql/data
 
-  mongo:
+  mongodb:
     image: mongo:8.0
-    container_name: spring-course-mongodb
+    container_name: spring-course-mongo
     ports:
       - "27017:27017"
     environment:

@@ -5,6 +5,7 @@ import jakarta.persistence.*;
 import jakarta.validation.constraints.*;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import lombok.ToString;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -40,6 +41,7 @@ public class OrdineEntity {
     private ClienteEntity cliente;
 
     @OneToMany(mappedBy = "ordine", cascade = CascadeType.ALL, orphanRemoval = true)
+    @ToString.Exclude
     List<RigaOrdine> righeOrdine = new ArrayList<>();
 
     public void addRigaOrdine(RigaOrdine rigaOrdine) {

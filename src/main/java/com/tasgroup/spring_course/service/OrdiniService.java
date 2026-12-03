@@ -12,6 +12,7 @@ import com.tasgroup.spring_course.repository.model.OrdineEntity;
 import com.tasgroup.spring_course.repository.model.ProdottoEntity;
 import com.tasgroup.spring_course.repository.model.RigaOrdine;
 import com.tasgroup.spring_course.service.mapper.OrdineMapper;
+import com.tasgroup.spring_course.utils.enumerations.OperazioniOrdine;
 import com.tasgroup.spring_course.utils.enumerations.OrdineStato;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -31,6 +32,7 @@ public class OrdiniService {
     private final OrdiniRepository ordiniRepository;
     private final ClienteRepository clienteRepository;
     private final ProdottoRepository prodottoRepository;
+    private final OrdineHistoryService ordineHistoryService;
 
     @Transactional
     public GetOrdineResponse createOrdine(CreateOrdineRequest createOrdineRequest) {
@@ -48,6 +50,8 @@ public class OrdiniService {
                         "L'ordine: " + ordineEntity.getCodiceOrdine() + " non è stato salvato correttamente",
                         HttpStatus.NOT_FOUND)
                 );
+
+        ordineHistoryService.createOrdineHistory(savedOrdineEntity, OperazioniOrdine.CREAZIONE, null);
 
         return ordineMapper.createOrdineResponseMapper(savedOrdineEntity);
     }
@@ -69,18 +73,21 @@ public class OrdiniService {
 
         for(CreateOrdineRequest.Prodotto prodotto : prodotti){
             if(prodotto.getQuantita() < 1 || prodotto.getQuantita() > 999) {
-                throw new MyAppException("Prodotto con id: " + prodotto.getProdottoId() + " deve avere una quantita compresa tra 1 e 999", HttpStatus.BAD_REQUEST);
+                throw new MyAppException(
+                        "Prodotto con id: " + prodotto.getProdottoId() + " deve avere una quantita compresa tra 1 e 999",
+                        HttpStatus.BAD_REQUEST
+                );
             }
 
             ProdottoEntity prodottoEntity = prodottoRepository.findById(prodotto.getProdottoId()).orElseThrow(
                     () -> new MyAppException("Prodotto con id: " + prodotto.getProdottoId() + " non esiste", HttpStatus.NOT_FOUND));
 
             if(!prodottoEntity.getDisponibile()) {
-                throw new MyAppException("Prodotto con id: " + prodotto.getProdottoId() + " non disponibile al momento", HttpStatus.OK);
+                throw new MyAppException("Prodotto con id: " + prodotto.getProdottoId() + " non disponibile al momento", HttpStatus.CONFLICT);
             }
 
             if(prodottoEntity.getPrezzo() <= 0) {
-                throw new MyAppException("Prodotto con id: " + prodotto.getProdottoId() + " ha un prezzo non previsto", HttpStatus.OK);
+                throw new MyAppException("Prodotto con id: " + prodotto.getProdottoId() + " ha un prezzo non previsto", HttpStatus.CONFLICT);
             }
 
             prodottoEntityList.add(prodottoEntity);
@@ -93,8 +100,6 @@ public class OrdiniService {
         String codiceOrdine = UUID.randomUUID().toString().replace("-", "").substring(0,30);
 
         double totale = 0;
-
-        List<RigaOrdine> righeOrdine = new ArrayList<>();
 
         for(CreateOrdineRequest.Prodotto prodottoRequest : prodotti) {
 
@@ -131,7 +136,8 @@ public class OrdiniService {
 
 
     public GetOrdineResponse getOrdine(Long id) {
-        OrdineEntity ordineEntity = ordiniRepository.findById(id).orElseThrow(()-> new MyAppException("Ordine con id: " + id + " non esiste", HttpStatus.NOT_FOUND));
+        OrdineEntity ordineEntity = ordiniRepository.findById(id).orElseThrow(()->
+                new MyAppException("Ordine con id: " + id + " non esiste", HttpStatus.NOT_FOUND));
 
         return ordineMapper.createOrdineResponseMapper(ordineEntity);
     }
@@ -197,10 +203,27 @@ public class OrdiniService {
         }
     }
 
-    public GetOrdineResponse executeUpdateOrdineStato(OrdineEntity ordineEntity, OrdineStato newStato, Long id) {
+    public GetOrdineResponse executeUpdateOrdineStato(
+            OrdineEntity ordineEntity,
+            OrdineStato newStato,
+            Long id
+    ) {
+
+        OrdineStato oldStato = ordineEntity.getStato();
         ordineEntity.setStato(newStato);
+
         ordiniRepository.save(ordineEntity);
-        OrdineEntity updatedEntity = ordiniRepository.findById(id).orElseThrow(() -> new MyAppException("Ordine con id: " + id + " non trovato in seguito al update", HttpStatus.NOT_FOUND));
+        OrdineEntity updatedEntity = ordiniRepository.findById(id).orElseThrow(() ->
+                new MyAppException(
+                        "Ordine con id: " + id + " non trovato in seguito al update",
+                        HttpStatus.NOT_FOUND
+                ));
+
+        ordineHistoryService.createOrdineHistory(
+                updatedEntity,
+                newStato.equals(OrdineStato.ANNULLATO) ? OperazioniOrdine.ANNULLAMENTO : OperazioniOrdine.CAMBIO_STATO,
+                oldStato
+        );
 
         return ordineMapper.createOrdineResponseMapper(updatedEntity);
     }
@@ -221,4 +244,5 @@ public class OrdiniService {
         }
         return ordineResponses;
     }
+
 }
