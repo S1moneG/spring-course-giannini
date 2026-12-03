@@ -24,4 +24,6 @@ public interface OrdiniRepository extends JpaRepository<OrdineEntity, Long> {
            """
     )
     List<OrdineEntity.OrdineStatoCountProjection> countOrdiniByStato();
+
+    List<OrdineEntity> findByClienteId(Long clienteId);
 }

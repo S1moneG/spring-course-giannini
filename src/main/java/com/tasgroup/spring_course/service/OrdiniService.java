@@ -208,4 +208,17 @@ public class OrdiniService {
     public List<OrdineEntity.OrdineStatoCountProjection> getStatisticheOrdineByStato() {
         return ordiniRepository.countOrdiniByStato();
     }
+
+    public List<GetOrdineResponse> getOrdiniCliente(Long clienteId) {
+        List<OrdineEntity> ordineEntityList = ordiniRepository.findByClienteId(clienteId);
+
+        List<GetOrdineResponse> ordineResponses = new ArrayList<>();
+        if (!ordineEntityList.isEmpty()) {
+            for(OrdineEntity ordineEntity : ordineEntityList) {
+                GetOrdineResponse singleOrdineResponse = ordineMapper.createOrdineResponseMapper(ordineEntity);
+                ordineResponses.add(singleOrdineResponse);
+            }
+        }
+        return ordineResponses;
+    }
 }

@@ -4,7 +4,6 @@ import com.tasgroup.spring_course.controller.advice.model.ApiErrorResponse;
 import com.tasgroup.spring_course.controller.model.CreateOrdineRequest;
 import com.tasgroup.spring_course.controller.model.GetOrdineResponse;
 import com.tasgroup.spring_course.controller.model.PatchOrdineRequest;
-import com.tasgroup.spring_course.controller.model.PatchOrdineResponse;
 import com.tasgroup.spring_course.repository.model.OrdineEntity;
 import com.tasgroup.spring_course.utils.enumerations.OrdineStato;
 import io.swagger.v3.oas.annotations.Operation;
@@ -425,4 +424,6 @@ public interface OrdiniApi {
             }
     )
     ResponseEntity<List<OrdineEntity.OrdineStatoCountProjection>> getSatisticheOrdineByStato();
+
+    ResponseEntity<List<GetOrdineResponse>> getOrdiniCliente(@PathVariable Long clienteId);
 }

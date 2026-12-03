@@ -42,6 +42,4 @@ public class ClienteEntity {
     @Size(min = 5, max = 5)
     private String cap;
 
-    /*@OneToMany(mappedBy = "cliente", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<OrdineEntity> ordini = new ArrayList<>();*/
 }

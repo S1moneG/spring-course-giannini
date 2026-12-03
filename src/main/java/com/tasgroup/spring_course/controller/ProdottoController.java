@@ -1,12 +1,8 @@
 package com.tasgroup.spring_course.controller;
 
-import com.tasgroup.spring_course.controller.Interfaces.ClienteApi;
 import com.tasgroup.spring_course.controller.Interfaces.ProdottoApi;
-import com.tasgroup.spring_course.controller.model.CreateClienteRequest;
 import com.tasgroup.spring_course.controller.model.CreateProdottoRequest;
-import com.tasgroup.spring_course.controller.model.GetClienteResponse;
 import com.tasgroup.spring_course.controller.model.GetProdottoResponse;
-import com.tasgroup.spring_course.service.ClienteService;
 import com.tasgroup.spring_course.service.ProdottoService;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
