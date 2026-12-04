@@ -3,6 +3,7 @@ package com.tasgroup.spring_course.controller.advice;
 import com.tasgroup.spring_course.controller.advice.model.ApiErrorResponse;
 import com.tasgroup.spring_course.exception.MyAppException;
 import jakarta.servlet.http.HttpServletRequest;
+import org.postgresql.util.PSQLException;
 import org.springframework.context.support.DefaultMessageSourceResolvable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -10,9 +11,12 @@ import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.client.HttpServerErrorException;
+import org.springframework.web.client.ResourceAccessException;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 import tools.jackson.databind.exc.UnrecognizedPropertyException;
 
+import java.net.SocketTimeoutException;
 import java.time.LocalDateTime;
 import java.util.stream.Collectors;
 
@@ -92,5 +96,17 @@ public class GlobalExceptionHandler {
         apiErrorResponse.setTimestamp(LocalDateTime.now());
 
         return ResponseEntity.badRequest().body(apiErrorResponse);
+    }
+
+    @ExceptionHandler(PSQLException.class)
+    public ResponseEntity<ApiErrorResponse> handlePSQLException(PSQLException e, HttpServletRequest request) {
+        ApiErrorResponse apiErrorResponse = new ApiErrorResponse();
+        apiErrorResponse.setMessage(e.getServerErrorMessage() != null ? e.getServerErrorMessage().getDetail() : "Sentire supporto");
+        apiErrorResponse.setStatus(HttpStatus.INTERNAL_SERVER_ERROR);
+        apiErrorResponse.setError(HttpStatus.INTERNAL_SERVER_ERROR.getReasonPhrase());
+        apiErrorResponse.setPath(request.getRequestURI());
+        apiErrorResponse.setTimestamp(LocalDateTime.now());
+
+        return ResponseEntity.internalServerError().body(apiErrorResponse);
     }
 }

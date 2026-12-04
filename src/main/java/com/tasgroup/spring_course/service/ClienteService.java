@@ -22,10 +22,17 @@ public class ClienteService {
 
     private final ClienteRepository clienteRepository;
     private final ClienteMapper clienteMapper;
+    private final AddressClientService addressClientService;
 
     @Transactional
     public void createCliente(CreateClienteRequest request) {
+        addressClientService.checkCap(request.getCap());
+
         ClienteEntity clienteEntity = clienteMapper.createRequestToEntity(request);
+        if (clienteRepository.findByEmail(clienteEntity.getEmail()).isPresent()) {
+            throw new MyAppException("Email: " + clienteEntity.getEmail() + " non disponibile", HttpStatus.CONFLICT);
+        }
+
         clienteRepository.save(clienteEntity);
 
         if(clienteRepository.findByEmail(clienteEntity.getEmail()).isEmpty()) {
