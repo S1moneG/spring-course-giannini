@@ -16,7 +16,7 @@ public class AddressClientService {
     public void checkCap(String cap) {
         AddressResponse addressResponse = addressClient.verificaCap(cap);
         if(!addressResponse.getValido()){
-            throw new MyAppException("Cap: " + cap + ", non esiste", HttpStatus.NOT_FOUND);
+            throw new MyAppException("Cap: " + cap + ", non ha superato la verifica esterna", HttpStatus.OK);
         }
     }
 }

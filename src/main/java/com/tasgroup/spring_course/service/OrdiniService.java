@@ -58,7 +58,7 @@ public class OrdiniService {
 
     private ClienteEntity createBusinessCheckCliente(Long clienteId) {
         ClienteEntity clienteEntity = clienteRepository.findById(clienteId).orElseThrow(
-                () -> new MyAppException("Prodotto con id: " + clienteId + " non esiste", HttpStatus.NOT_FOUND));
+                () -> new MyAppException("Cliente con id: " + clienteId + " non esiste", HttpStatus.NOT_FOUND));
 
         return clienteEntity;
     }
