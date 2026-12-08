@@ -5,7 +5,9 @@ import com.tasgroup.spring_course.controller.model.GetClienteResponse;
 import com.tasgroup.spring_course.exception.MyAppException;
 import com.tasgroup.spring_course.repository.ClienteRepository;
 import com.tasgroup.spring_course.repository.model.ClienteEntity;
+import com.tasgroup.spring_course.repository.model.OrdineEntity;
 import com.tasgroup.spring_course.service.mapper.ClienteMapper;
+import com.tasgroup.spring_course.utils.enumerations.OperazioniOrdine;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
@@ -25,7 +27,7 @@ public class ClienteService {
     private final AddressClientService addressClientService;
 
     @Transactional
-    public void createCliente(CreateClienteRequest request) {
+    public GetClienteResponse createCliente(CreateClienteRequest request) {
         addressClientService.checkCap(request.getCap());
 
         ClienteEntity clienteEntity = clienteMapper.createRequestToEntity(request);
@@ -35,11 +37,13 @@ public class ClienteService {
 
         clienteRepository.save(clienteEntity);
 
-        if(clienteRepository.findByEmail(clienteEntity.getEmail()).isEmpty()) {
-            log.error("Errore nel recuperare il cliente creato tramite la seguente request: {}", request);
-            throw new MyAppException(
-                    "Errore nel salvataggio del cliente nel db", HttpStatus.INTERNAL_SERVER_ERROR);
-        }
+        ClienteEntity savedClienteEntity = clienteRepository.findByEmail(clienteEntity.getEmail()).
+                orElseThrow(()-> new MyAppException(
+                        "Il cliente: " + clienteEntity.getEmail() + " non è stato salvato correttamente",
+                        HttpStatus.NOT_FOUND)
+                );
+
+        return clienteMapper.entityToResponse(savedClienteEntity);
     }
 
     @Transactional(readOnly = true)

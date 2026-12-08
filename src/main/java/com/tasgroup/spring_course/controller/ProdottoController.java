@@ -25,22 +25,22 @@ public class ProdottoController implements ProdottoApi {
 
     @PostMapping
     @Override
-    public ResponseEntity<Void> createProdotto(CreateProdottoRequest request) {
-        prodottoService.createProdotto(request);
-        return ResponseEntity.status(HttpStatus.CREATED).build();
+    public ResponseEntity<GetProdottoResponse> createProdotto(CreateProdottoRequest request) {
+        GetProdottoResponse prodottoResponse = prodottoService.createProdotto(request);
+        return ResponseEntity.status(HttpStatus.CREATED).body(prodottoResponse);
     }
 
     @GetMapping("/{id}")
     @Override
     public ResponseEntity<GetProdottoResponse> getProdottoById(Long id) {
-        GetProdottoResponse clienteResponse = prodottoService.getProdottoById(id);
-        return ResponseEntity.status(HttpStatus.OK).body(clienteResponse);
+        GetProdottoResponse prodottoResponse = prodottoService.getProdottoById(id);
+        return ResponseEntity.status(HttpStatus.OK).body(prodottoResponse);
     }
 
     @GetMapping
     @Override
     public ResponseEntity<List<GetProdottoResponse>> getProdotti() {
-        List<GetProdottoResponse> clienteResponseList = prodottoService.getProdotti();
-        return ResponseEntity.status(HttpStatus.OK).body(clienteResponseList);
+        List<GetProdottoResponse> prodottoResponseList = prodottoService.getProdotti();
+        return ResponseEntity.status(HttpStatus.OK).body(prodottoResponseList);
     }
 }

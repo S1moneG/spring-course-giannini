@@ -28,7 +28,7 @@ public class ClienteEntity {
     @Email
     private String email;
 
-    @Column(nullable = false, length = 20)
+    @Column(length = 20)
     @Size(max = 20)
     private String telefono;
 

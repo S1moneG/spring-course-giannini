@@ -22,9 +22,9 @@ public class ClienteController implements ClienteApi {
 
     @PostMapping
     @Override
-    public ResponseEntity<Void> createCliente(CreateClienteRequest request) {
-        clienteService.createCliente(request);
-        return ResponseEntity.status(HttpStatus.CREATED).build();
+    public ResponseEntity<GetClienteResponse> createCliente(CreateClienteRequest request) {
+        GetClienteResponse clienteResponse = clienteService.createCliente(request);
+        return ResponseEntity.status(HttpStatus.CREATED).body(clienteResponse);
     }
 
     @GetMapping("/{id}")

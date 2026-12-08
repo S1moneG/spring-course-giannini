@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import java.util.List;
 
 public interface ProdottoApi {
-    ResponseEntity<Void> createProdotto(@Valid @RequestBody CreateProdottoRequest request);
+    ResponseEntity<GetProdottoResponse> createProdotto(@Valid @RequestBody CreateProdottoRequest request);
 
     ResponseEntity<GetProdottoResponse> getProdottoById(@PathVariable Long id);
 

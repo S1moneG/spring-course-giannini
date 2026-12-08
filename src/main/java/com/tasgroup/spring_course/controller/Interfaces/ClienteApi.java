@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import java.util.List;
 
 public interface ClienteApi {
-    ResponseEntity<Void> createCliente(@Valid @RequestBody CreateClienteRequest request);
+    ResponseEntity<GetClienteResponse> createCliente(@Valid @RequestBody CreateClienteRequest request);
 
     ResponseEntity<GetClienteResponse> getClienteById(@PathVariable Long id);
 

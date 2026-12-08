@@ -4,6 +4,7 @@ import com.tasgroup.spring_course.controller.model.CreateProdottoRequest;
 import com.tasgroup.spring_course.controller.model.GetProdottoResponse;
 import com.tasgroup.spring_course.exception.MyAppException;
 import com.tasgroup.spring_course.repository.ProdottoRepository;
+import com.tasgroup.spring_course.repository.model.ClienteEntity;
 import com.tasgroup.spring_course.repository.model.ProdottoEntity;
 import com.tasgroup.spring_course.service.mapper.ProdottoMapper;
 import lombok.AllArgsConstructor;
@@ -24,15 +25,17 @@ public class ProdottoService {
     private final ProdottoMapper prodottoMapper;
 
     @Transactional
-    public void createProdotto(CreateProdottoRequest request) {
-        ProdottoEntity clienteEntity = prodottoMapper.createRequestToEntity(request);
-        prodottoRepository.save(clienteEntity);
+    public GetProdottoResponse createProdotto(CreateProdottoRequest request) {
+        ProdottoEntity prodottoEntity = prodottoMapper.createRequestToEntity(request);
+        prodottoRepository.save(prodottoEntity);
 
-        if(prodottoRepository.findByCodice(clienteEntity.getCodice()).isEmpty()) {
-            log.error("Errore nel recuperare il prodotto creato tramite la seguente request: {}", request);
-            throw new MyAppException(
-                    "Errore nel salvataggio del prodotto nel db", HttpStatus.INTERNAL_SERVER_ERROR);
-        }
+        ProdottoEntity savedProdottoEntity = prodottoRepository.findByCodice(prodottoEntity.getCodice()).
+                orElseThrow(()-> new MyAppException(
+                        "Il prodotto con codice: " + prodottoEntity.getCodice() + " non è stato salvato correttamente",
+                        HttpStatus.NOT_FOUND)
+                );
+
+        return prodottoMapper.entityToResponse(savedProdottoEntity);
     }
 
     @Transactional(readOnly = true)
