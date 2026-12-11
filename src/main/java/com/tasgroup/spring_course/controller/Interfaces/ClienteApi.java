@@ -23,7 +23,7 @@ public interface ClienteApi {
     @ApiResponses(
             value = {
                     @ApiResponse(
-                            responseCode = "200",
+                            responseCode = "201",
                             description = "Cliente creato correttamente",
                             content = @Content(
                                     mediaType = MediaType.APPLICATION_JSON_VALUE,

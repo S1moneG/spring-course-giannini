@@ -24,7 +24,7 @@ public interface ProdottoApi {
     @ApiResponses(
             value = {
                     @ApiResponse(
-                            responseCode = "200",
+                            responseCode = "201",
                             description = "Prodotto creato correttamente",
                             content = @Content(
                                     mediaType = MediaType.APPLICATION_JSON_VALUE,

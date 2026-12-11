@@ -30,7 +30,7 @@ public interface OrdiniApi {
     @ApiResponses(
             value = {
                     @ApiResponse(
-                            responseCode = "200",
+                            responseCode = "201",
                             description = "Ordine creato correttamente",
                             content = @Content(
                                     mediaType = MediaType.APPLICATION_JSON_VALUE,

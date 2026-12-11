@@ -23,7 +23,7 @@ public class SecurityConfig {
         http
                 .csrf(AbstractHttpConfigurer::disable)
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/api/auth/register").permitAll()
+                        .requestMatchers("/api/auth/register", "/error").permitAll()
                         .requestMatchers("/api/auth/me").hasAnyRole("USER", "ADMIN")
                         .requestMatchers("/api/clienti/**").hasAnyRole("USER", "ADMIN")
                         .requestMatchers("/api/prodotti/**").hasAnyRole("USER", "ADMIN")

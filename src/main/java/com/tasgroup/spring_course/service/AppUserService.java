@@ -35,9 +35,9 @@ public class AppUserService {
     public RegisterResponse register(RegisterRequest request) {
 
         if (appUsersRepository.existsByUsername(request.getUsername())) {
-            throw new ResponseStatusException(
-                    HttpStatus.CONFLICT,
-                    "Username già utilizzato"
+            throw new MyAppException(
+                    "Username già utilizzato",
+                    HttpStatus.CONFLICT
             );
         }
 

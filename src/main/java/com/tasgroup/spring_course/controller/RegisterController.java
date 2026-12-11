@@ -1,10 +1,12 @@
 package com.tasgroup.spring_course.controller;
 
+import com.tasgroup.spring_course.controller.Interfaces.RegisterApi;
 import com.tasgroup.spring_course.controller.model.GetAppUserResponse;
 import com.tasgroup.spring_course.controller.model.RegisterRequest;
 import com.tasgroup.spring_course.controller.model.RegisterResponse;
 import com.tasgroup.spring_course.repository.model.AppUserEntity;
 import com.tasgroup.spring_course.service.AppUserService;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -13,7 +15,8 @@ import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/auth")
-public class RegisterController {
+@Tag(name = "User Endpoints", description = "Endpoint dedicati alla gestione degli users")
+public class RegisterController implements RegisterApi {
 
     private final AppUserService registrationService;
 

@@ -16,7 +16,7 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/clienti")
 @RequiredArgsConstructor
-@Tag(name = "Clienti Endpoint", description = "Endpoint dedicati alla gestione dei clienti")
+@Tag(name = "Clienti Endpoints", description = "Endpoints dedicati alla gestione dei clienti")
 public class ClienteController implements ClienteApi {
 
     private final ClienteService clienteService;
