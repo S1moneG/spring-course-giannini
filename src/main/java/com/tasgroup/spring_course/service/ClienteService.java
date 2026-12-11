@@ -50,7 +50,7 @@ public class ClienteService {
     public GetClienteResponse getClienteById(Long id) {
         ClienteEntity clienteEntity = clienteRepository.findById(id).orElseThrow(
                 ()-> new MyAppException(
-                        "Cliente con id: " + id + " non è esiste",
+                        "Cliente con id: " + id + " non esiste",
                         HttpStatus.NOT_FOUND)
         );
 

@@ -27,16 +27,17 @@ public class CreateProdottoRequest {
 
     @Schema(
             description = "descrizione del prodotto",
-            example = "Telefono marca Poco",
-            requiredMode = Schema.RequiredMode.REQUIRED
+            example = "Telefono marca Poco"
     )
     private String descrizione;
 
     @Schema(
             description = "prezzo del prodotto",
-            example = "11.11"
+            example = "11.11",
+            requiredMode = Schema.RequiredMode.REQUIRED
     )
-    @Positive
+    @Positive(message = "prezzo deve essere > 0")
+    @NotNull(message = "il campo prezzo è mandatorio")
     private Double prezzo;
 
     @Schema(

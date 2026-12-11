@@ -22,7 +22,7 @@ public class GetProdottoResponse {
             example = "PROD-001",
             requiredMode = Schema.RequiredMode.REQUIRED
     )
-    @NotBlank(message = "il campo codice è mandatorio")
+    @NotBlank
     private String codice;
 
     @Schema(
@@ -30,19 +30,19 @@ public class GetProdottoResponse {
             example = "Poco X3 Pro",
             requiredMode = Schema.RequiredMode.REQUIRED
     )
-    @NotBlank(message = "il campo nome è mandatorio")
+    @NotBlank
     private String nome;
 
     @Schema(
             description = "descrizione del prodotto",
-            example = "Telefono marca Poco",
-            requiredMode = Schema.RequiredMode.REQUIRED
+            example = "Telefono marca Poco"
     )
     private String descrizione;
 
     @Schema(
             description = "prezzo del prodotto",
-            example = "11.11"
+            example = "11.11",
+            requiredMode = Schema.RequiredMode.REQUIRED
     )
     @Positive
     private Double prezzo;
@@ -52,6 +52,6 @@ public class GetProdottoResponse {
             example = "true",
             requiredMode = Schema.RequiredMode.REQUIRED
     )
-    @NotBlank(message = "il campo disponibile è mandatorio")
+    @NotBlank
     private Boolean disponibile;
 }

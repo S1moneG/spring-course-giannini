@@ -18,7 +18,7 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/prodotti")
 @RequiredArgsConstructor
-@Tag(name = "Prodotti Controller", description = "Controller con endpoint dedicati alla gestione dei prodotti")
+@Tag(name = "Prodotti Endpoints", description = "Endpoint dedicati alla gestione dei prodotti")
 public class ProdottoController implements ProdottoApi {
 
     private final ProdottoService prodottoService;

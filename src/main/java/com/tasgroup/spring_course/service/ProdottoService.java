@@ -27,6 +27,11 @@ public class ProdottoService {
     @Transactional
     public GetProdottoResponse createProdotto(CreateProdottoRequest request) {
         ProdottoEntity prodottoEntity = prodottoMapper.createRequestToEntity(request);
+
+        if(prodottoRepository.findByCodice(prodottoEntity.getCodice()).isPresent()) {
+            throw new MyAppException("Prodotto con codice: " + prodottoEntity.getCodice() + " esiste già", HttpStatus.CONFLICT);
+        }
+
         prodottoRepository.save(prodottoEntity);
 
         ProdottoEntity savedProdottoEntity = prodottoRepository.findByCodice(prodottoEntity.getCodice()).
@@ -42,7 +47,7 @@ public class ProdottoService {
     public GetProdottoResponse getProdottoById(Long id) {
         ProdottoEntity clienteEntity = prodottoRepository.findById(id).orElseThrow(
                 ()-> new MyAppException(
-                        "Prodotto con id: " + id + " non è esiste",
+                        "Prodotto con id: " + id + " non esiste",
                         HttpStatus.NOT_FOUND)
         );
 

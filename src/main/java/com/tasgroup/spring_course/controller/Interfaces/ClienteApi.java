@@ -91,7 +91,7 @@ public interface ClienteApi {
             value = {
                     @ApiResponse(
                             responseCode = "200",
-                            description = "Cliente creato correttamente",
+                            description = "Cliente recuperato correttamente",
                             content = @Content(
                                     mediaType = MediaType.APPLICATION_JSON_VALUE,
                                     examples = @ExampleObject(
@@ -158,7 +158,7 @@ public interface ClienteApi {
             value = {
                     @ApiResponse(
                             responseCode = "200",
-                            description = "Cliente creato correttamente",
+                            description = "Clienti recuperati correttamente",
                             content = @Content(
                                     mediaType = MediaType.APPLICATION_JSON_VALUE,
                                     examples = @ExampleObject(
