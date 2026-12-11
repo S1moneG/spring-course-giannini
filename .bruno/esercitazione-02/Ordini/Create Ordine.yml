@@ -1,0 +1,28 @@
+info:
+  name: Create Ordine
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: http://localhost:8080/api/ordini
+  body:
+    type: json
+    data: |
+      {
+        "clienteId": 5,
+        "prodotti": [
+          { "prodottoId": 2, "quantita": 1 }
+        ]
+      }
+  auth:
+    type: basic
+    username: simone
+    password: simone123
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

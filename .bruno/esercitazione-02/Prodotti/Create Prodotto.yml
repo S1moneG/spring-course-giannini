@@ -1,0 +1,29 @@
+info:
+  name: Create Prodotto
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: http://localhost:8080/api/prodotti
+  body:
+    type: json
+    data: |-
+      {
+        "codice": "PROD-005",
+        "nome": "iPad pro",
+        "descrizione": "iPad pro",
+        "prezzo": 1250.90,
+        "disponibile": false
+      }
+  auth:
+    type: basic
+    username: mario.rossi@email.it
+    password: marioRossi
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

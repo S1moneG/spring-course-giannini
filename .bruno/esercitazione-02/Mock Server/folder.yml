@@ -1,0 +1,7 @@
+info:
+  name: Mock Server
+  type: folder
+  seq: 4
+
+request:
+  auth: inherit
