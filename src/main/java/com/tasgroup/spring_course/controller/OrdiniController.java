@@ -23,7 +23,7 @@ import java.util.List;
 @RestController
 @RequestMapping("/api")
 @RequiredArgsConstructor
-@Tag(name = "Ordini Controller", description = "Controller con endpoint dedicati agli ordini")
+@Tag(name = "Ordini Endpoints", description = "Endpoint dedicati agli ordini")
 public class OrdiniController implements OrdiniApi {
 
     @Autowired

@@ -1,7 +1,9 @@
 package com.tasgroup.spring_course.controller.model;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import io.swagger.v3.oas.annotations.media.ArraySchema;
 import io.swagger.v3.oas.annotations.media.Schema;
+import jakarta.validation.Valid;
 import jakarta.validation.constraints.*;
 import lombok.Data;
 
@@ -21,10 +23,13 @@ public class CreateOrdineRequest {
 
     @Schema(
             description = "Lista prodotti da inserire nel ordine",
-            example = "1",
             requiredMode = Schema.RequiredMode.REQUIRED
     )
+    @ArraySchema(
+            schema = @Schema(implementation = Prodotto.class)
+    )
     @NotNull(message = "il campo prodotti è mandatorio")
+    @Valid
     private List<Prodotto> prodotti;
 
     @Data
@@ -42,9 +47,11 @@ public class CreateOrdineRequest {
                 example = "99",
                 requiredMode = Schema.RequiredMode.REQUIRED,
                 minimum = "1",
-                maximum = "99"
+                maximum = "999"
         )
         @NotNull(message = "il campo prodotto.quantita è mandatorio")
+        @Max(999)
+        @Min(1)
         private int quantita;
     }
 

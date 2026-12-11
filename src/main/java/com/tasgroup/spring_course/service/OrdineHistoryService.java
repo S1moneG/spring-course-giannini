@@ -33,8 +33,8 @@ public class OrdineHistoryService {
         ordineHistory.setOperazione(operazioniOrdine);
         if (vecchioStato != null) {
             ordineHistory.setStatoPrecedente(vecchioStato);
-            ordineHistory.setStatoNuovo(ordineEntity.getStato());
         }
+        ordineHistory.setStatoNuovo(ordineEntity.getStato());
         ordineHistory.setTimestamp(LocalDateTime.now());
 
         switch (operazioniOrdine) {

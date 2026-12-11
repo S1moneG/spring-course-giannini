@@ -37,21 +37,25 @@ public interface OrdiniApi {
                                     examples = @ExampleObject(
                                             """
                                                 {
-                                                  "cap": "20019",
-                                                  "cittaSpedizione": "Milano",
-                                                  "codiceOrdine": "b14fa9847cf44426be1988112e7656",
-                                                  "cognomeCliente": "Giannini",
-                                                  "dataOrdine": "2026-11-04T16:44:55.1605279",
-                                                  "emailCliente": "simo.g@gmail.com",
-                                                  "id": 5,
-                                                  "indirizzoSpedizione": "Via di Vittorio 35",
-                                                  "nomeCliente": "Simone",
-                                                  "prezzoUnitario": 2.5,
-                                                  "prodotto": "Amoniaca Gel",
-                                                  "quantita": 4,
-                                                  "stato": "RICEVUTO",
-                                                  "telefonoCliente": null,
-                                                  "totale": 10.0
+                                                   "cliente": {
+                                                     "Id": 5,
+                                                     "cognome": "Verdi",
+                                                     "nome": "Luigi"
+                                                   },
+                                                   "codiceOrdine": "163c8a8be58049d3b5d550ba8fe481",
+                                                   "dataOrdine": "2026-12-11T17:30:10.3795452",
+                                                   "id": 14,
+                                                   "prodotti": [
+                                                     {
+                                                       "nome": "Poco X3",
+                                                       "prezzoUnitario": 650.9,
+                                                       "prodottoId": 2,
+                                                       "quantita": 1,
+                                                       "totaleRiga": 650.9
+                                                     }
+                                                   ],
+                                                   "stato": "RICEVUTO",
+                                                   "totale": 650.9
                                                 }
                                             """
                                     ),
@@ -67,10 +71,29 @@ public interface OrdiniApi {
                                             """
                                                 {
                                                   "error": "Bad Request",
-                                                  "message": "Il type del campo: 'id' è errato",
-                                                  "path": "/api/ordini/a",
+                                                  "message": "deve essere inferiore o uguale a 99",
+                                                  "path": "/api/ordini",
                                                   "status": "400 BAD_REQUEST",
-                                                  "timestamp": "2026-11-05T14:23:57.5390224"
+                                                  "timestamp": "2026-12-11T18:30:11.0628147"
+                                                }
+                                            """
+                                    ),
+                                    schema = @Schema(implementation = ApiErrorResponse.class)
+                            )
+                    ),
+                    @ApiResponse(
+                            responseCode = "404",
+                            description = "Uno degli id inseriti non esiste",
+                            content = @Content(
+                                    mediaType = MediaType.APPLICATION_JSON_VALUE,
+                                    examples = @ExampleObject(
+                                            """
+                                                {
+                                                  "error": "Not Found",
+                                                  "message": "Prodotto con id: 10 non esiste",
+                                                  "path": "/api/ordini",
+                                                  "status": "404 NOT_FOUND",
+                                                  "timestamp": "2026-12-11T18:31:40.8561085"
                                                 }
                                             """
                                     ),
@@ -84,7 +107,9 @@ public interface OrdiniApi {
 
 
 
-    @Operation(summary = "Get Ordine by Id", description = "Endpoint usato per recuperare i dettagli di un ordine tramite id dello stesso")
+    @Operation(summary = " ADMIN Get Ordine by Id", description =
+            "Endpoint esclusivo per gli ADMIN, usato per recuperare i dettagli di un ordine tramite id dello stesso"
+    )
     @ApiResponses(
             value = {
                     @ApiResponse(
@@ -94,23 +119,34 @@ public interface OrdiniApi {
                                     mediaType = MediaType.APPLICATION_JSON_VALUE,
                                     examples = @ExampleObject(
                                             """
-                                                  {
-                                                        "cap": "20019",
-                                                        "cittaSpedizione": "Milano",
-                                                        "codiceOrdine": "4b0893a40d084d648b78651f8f2f19",
-                                                        "cognomeCliente": "Giannini",
-                                                        "dataOrdine": "2026-11-04T16:06:14.632454",
-                                                        "emailCliente": "simo.g@gmail.com",
-                                                        "id": 1,
-                                                        "indirizzoSpedizione": "Via di Vittorio 35",
-                                                        "nomeCliente": "Simone",
-                                                        "prezzoUnitario": 2.5,
-                                                        "prodotto": "Amoniaca Gel",
-                                                        "quantita": 3,
-                                                        "stato": "RICEVUTO",
-                                                        "telefonoCliente": "3457782345",
-                                                        "totale": 7.5
-                                                  }
+                                                {
+                                                  "cliente": {
+                                                    "Id": 4,
+                                                    "cognome": "Rossi",
+                                                    "nome": "Mario"
+                                                  },
+                                                  "codiceOrdine": "7358b25b88394e85ac4c109d0bb8f1",
+                                                  "dataOrdine": "2026-12-03T17:16:51.285162",
+                                                  "id": 6,
+                                                  "prodotti": [
+                                                    {
+                                                      "nome": "Notebook",
+                                                      "prezzoUnitario": 899.9,
+                                                      "prodottoId": 1,
+                                                      "quantita": 2,
+                                                      "totaleRiga": 1799.8
+                                                    },
+                                                    {
+                                                      "nome": "Poco X3",
+                                                      "prezzoUnitario": 650.9,
+                                                      "prodottoId": 2,
+                                                      "quantita": 1,
+                                                      "totaleRiga": 650.9
+                                                    }
+                                                  ],
+                                                  "stato": "ANNULLATO",
+                                                  "totale": 2450.7
+                                                }
                                             """
                                     ),
                                     schema = @Schema(implementation = GetOrdineResponse.class)
@@ -156,55 +192,58 @@ public interface OrdiniApi {
                     )
             }
     )
-    ResponseEntity<GetOrdineResponse> getOrdine(@PathVariable Long id);
+    ResponseEntity<GetOrdineResponse> getOrdine(
+            @Parameter(
+                    description = "Id del ordine",
+                    example = "1",
+                    required = true
+            )
+            @PathVariable Long id
+    );
 
 
 
 
-    @Operation(summary = "Get Ordini", description = "Endpoint usato per recuperare tutti gli ordini, filtro stato opzionale")
+    @Operation(summary = "ADMIN Get Ordini", description =
+            "Endpoint esclusivo per gli ADMIN, usato per recuperare tutti gli ordini, " +
+                    "è possibile filtrare tramite stato")
     @ApiResponses(
             value = {
                     @ApiResponse(
                             responseCode = "200",
-                            description = "Ordine creato correttamente",
+                            description = "Ordini recuperati correttamente",
                             content = @Content(
                                     mediaType = MediaType.APPLICATION_JSON_VALUE,
                                     examples = @ExampleObject(
                                             """
                                                 [
-                                                      {
-                                                            "cap": "20019",
-                                                            "cittaSpedizione": "Milano",
-                                                            "codiceOrdine": "4b0893a40d084d648b78651f8f2f19",
-                                                            "cognomeCliente": "Giannini",
-                                                            "dataOrdine": "2026-11-04T16:06:14.632454",
-                                                            "emailCliente": "simo.g@gmail.com",
-                                                            "id": 1,
-                                                            "indirizzoSpedizione": "Via di Vittorio 35",
-                                                            "nomeCliente": "Simone",
-                                                            "prezzoUnitario": 2.5,
-                                                            "prodotto": "Amoniaca Gel",
+                                                    {
+                                                        "cliente": {
+                                                          "Id": 6,
+                                                          "cognome": "Giallo",
+                                                          "nome": "Wario"
+                                                        },
+                                                        "codiceOrdine": "5903c43c1b2a450691218196e3adf2",
+                                                        "dataOrdine": "2026-12-03T17:28:14.750757",
+                                                        "id": 9,
+                                                        "prodotti": [
+                                                          {
+                                                            "nome": "Notebook",
+                                                            "prezzoUnitario": 899.9,
+                                                            "prodottoId": 1,
+                                                            "quantita": 2,
+                                                            "totaleRiga": 1799.8
+                                                          },
+                                                          {
+                                                            "nome": "Poco X3",
+                                                            "prezzoUnitario": 650.9,
+                                                            "prodottoId": 2,
                                                             "quantita": 3,
-                                                            "stato": "RICEVUTO",
-                                                            "telefonoCliente": "3457782345",
-                                                            "totale": 7.5
-                                                      },
-                                                      {
-                                                            "cap": "20019",
-                                                            "cittaSpedizione": "Milano",
-                                                            "codiceOrdine": "002bf91bfa954fcaae4c42d9213747",
-                                                            "cognomeCliente": "Giannini",
-                                                            "dataOrdine": "2026-11-04T16:08:22.761407",
-                                                            "emailCliente": "simo.g@gmail.com",
-                                                            "id": 2,
-                                                            "indirizzoSpedizione": "Via di Vittorio 35",
-                                                            "nomeCliente": "Simone",
-                                                            "prezzoUnitario": 2.5,
-                                                            "prodotto": "Amoniaca Gel",
-                                                            "quantita": 4,
-                                                            "stato": "RICEVUTO",
-                                                            "telefonoCliente": null,
-                                                            "totale": 10.0
+                                                            "totaleRiga": 1952.7
+                                                          }
+                                                        ],
+                                                        "stato": "SPEDITO",
+                                                        "totale": 3752.5
                                                       }
                                                   ]
                                             """
@@ -214,7 +253,7 @@ public interface OrdiniApi {
                     ),
                     @ApiResponse(
                             responseCode = "400",
-                            description = "il campo stato non ha un valore presente nel ENUM",
+                            description = "Errore nella request",
                             content = @Content(
                                     mediaType = MediaType.APPLICATION_JSON_VALUE,
                                     examples = @ExampleObject(
@@ -235,8 +274,8 @@ public interface OrdiniApi {
     )
     ResponseEntity<List<GetOrdineResponse>> getOrdini(
             @Parameter(
-                description = "Id del ordine da recuperare",
-                example = "1",
+                description = "stato degli ordini da recuperare",
+                example = "RICEVUTO",
                 required = true
             )
             @RequestParam OrdineStato stato
@@ -245,10 +284,10 @@ public interface OrdiniApi {
 
 
 
-    @Operation(summary = "Patch Ordine by Id",
+    @Operation(summary = "ADMIN Patch Ordine by Id",
             description =
                     """
-                            Endpoint usato per aggiornare stato di un ordine tramite id dello stesso, dettagli sulle transizioni:
+                            Endpoint esclusivo per gli ADMIN, usato per aggiornare stato di un ordine tramite id dello stesso. Dettagli sulle possibili transizioni:
                             • RICEVUTO → IN_LAVORAZIONE oppure ANNULLATO.
                             • IN_LAVORAZIONE → SPEDITO oppure ANNULLATO.
                             • SPEDITO e ANNULLATO sono stati finali.
@@ -263,23 +302,27 @@ public interface OrdiniApi {
                                     mediaType = MediaType.APPLICATION_JSON_VALUE,
                                     examples = @ExampleObject(
                                             """
-                                                  {
-                                                        "cap": "20019",
-                                                        "cittaSpedizione": "Milano",
-                                                        "codiceOrdine": "4b0893a40d084d648b78651f8f2f19",
-                                                        "cognomeCliente": "Giannini",
-                                                        "dataOrdine": "2026-11-04T16:06:14.632454",
-                                                        "emailCliente": "simo.g@gmail.com",
-                                                        "id": 1,
-                                                        "indirizzoSpedizione": "Via di Vittorio 35",
-                                                        "nomeCliente": "Simone",
-                                                        "prezzoUnitario": 2.5,
-                                                        "prodotto": "Amoniaca Gel",
-                                                        "quantita": 3,
-                                                        "stato": "ANNULLATO",
-                                                        "telefonoCliente": "3457782345",
-                                                        "totale": 7.5
-                                                  }
+                                                {
+                                                  "cliente": {
+                                                    "Id": 5,
+                                                    "cognome": "Verdi",
+                                                    "nome": "Luigi"
+                                                  },
+                                                  "codiceOrdine": "163c8a8be58049d3b5d550ba8fe481",
+                                                  "dataOrdine": "2026-12-11T17:30:10.379545",
+                                                  "id": 14,
+                                                  "prodotti": [
+                                                    {
+                                                      "nome": "Poco X3",
+                                                      "prezzoUnitario": 650.9,
+                                                      "prodottoId": 2,
+                                                      "quantita": 1,
+                                                      "totaleRiga": 650.9
+                                                    }
+                                                  ],
+                                                  "stato": "IN_LAVORAZIONE",
+                                                  "totale": 650.9
+                                                }
                                             """
                                     ),
                                     schema = @Schema(implementation = GetOrdineResponse.class)
@@ -287,7 +330,7 @@ public interface OrdiniApi {
                     ),
                     @ApiResponse(
                             responseCode = "400",
-                            description = "campo stato non è valido",
+                            description = "Bad request",
                             content = @Content(
                                     mediaType = MediaType.APPLICATION_JSON_VALUE,
                                     examples = @ExampleObject(
@@ -341,25 +384,6 @@ public interface OrdiniApi {
                                     ),
                                     schema = @Schema(implementation = ApiErrorResponse.class)
                             )
-                    ),
-                    @ApiResponse(
-                            responseCode = "500",
-                            description = "Errore non previsto",
-                            content = @Content(
-                                    mediaType = MediaType.APPLICATION_JSON_VALUE,
-                                    examples = @ExampleObject(
-                                            """
-                                                {
-                                                  "error": "Internal_Error",
-                                                  "message": "Dati sporchi nel DB",
-                                                  "path": "/api/ordini/9/stato",
-                                                  "status": "409 INTERNAL_ERROR",
-                                                  "timestamp": "2026-11-05T14:25:43.5384221"
-                                                }
-                                            """
-                                    ),
-                                    schema = @Schema(implementation = ApiErrorResponse.class)
-                            )
                     )
             }
     )
@@ -380,6 +404,7 @@ public interface OrdiniApi {
                     required = true,
                     content = @Content(
                             schema = @Schema(
+                                    implementation = OrdineStato.class,
                                     examples = "ANNULLATO"
                             )
                     )
@@ -390,7 +415,7 @@ public interface OrdiniApi {
 
 
 
-    @Operation(summary = "Get statistiche by stato", description = "Endpoint usato per recuperare il numero totale di ordini per ogni stato")
+    @Operation(summary = "ADMIN Get statistiche by stato", description = "Endpoint esclusivo per gli ADMIN, usato per recuperare il numero totale di ordini per ogni stato")
     @ApiResponses(
             value = {
                     @ApiResponse(
@@ -427,9 +452,182 @@ public interface OrdiniApi {
     )
     ResponseEntity<List<OrdineEntity.OrdineStatoCountProjection>> getSatisticheOrdineByStato();
 
-    ResponseEntity<List<GetOrdineResponse>> getOrdiniCliente(@PathVariable Long clienteId);
+    @Operation(summary = "ADMIN Get Ordini Cliente", description =
+            "Endpoint esclusivo per gli ADMIN, usato per recuperare tutti gli ordini, " +
+                    "associati ad un cliente")
+    @ApiResponses(
+            value = {
+                    @ApiResponse(
+                            responseCode = "200",
+                            description = "Ordini recuperati correttamente",
+                            content = @Content(
+                                    mediaType = MediaType.APPLICATION_JSON_VALUE,
+                                    examples = @ExampleObject(
+                                            """
+                                                [
+                                                    {
+                                                        "cliente": {
+                                                          "Id": 6,
+                                                          "cognome": "Giallo",
+                                                          "nome": "Wario"
+                                                        },
+                                                        "codiceOrdine": "5903c43c1b2a450691218196e3adf2",
+                                                        "dataOrdine": "2026-12-03T17:28:14.750757",
+                                                        "id": 9,
+                                                        "prodotti": [
+                                                          {
+                                                            "nome": "Notebook",
+                                                            "prezzoUnitario": 899.9,
+                                                            "prodottoId": 1,
+                                                            "quantita": 2,
+                                                            "totaleRiga": 1799.8
+                                                          },
+                                                          {
+                                                            "nome": "Poco X3",
+                                                            "prezzoUnitario": 650.9,
+                                                            "prodottoId": 2,
+                                                            "quantita": 3,
+                                                            "totaleRiga": 1952.7
+                                                          }
+                                                        ],
+                                                        "stato": "SPEDITO",
+                                                        "totale": 3752.5
+                                                      }
+                                                  ]
+                                            """
+                                    ),
+                                    schema = @Schema(type = "array", implementation = GetOrdineResponse.class)
+                            )
+                    ),
+                    @ApiResponse(
+                            responseCode = "400",
+                            description = "Bad Request",
+                            content = @Content(
+                                    mediaType = MediaType.APPLICATION_JSON_VALUE,
+                                    examples = @ExampleObject(
+                                            """
+                                                {
+                                                  "error": "Bad Request",
+                                                  "message": "Il type del campo: 'clienteId' è errato",
+                                                  "path": "/api/admin/ordini/clienti/a",
+                                                  "status": "400 BAD_REQUEST",
+                                                  "timestamp": "2026-12-11T18:44:09.8430163"
+                                                }
+                                            """
+                                    ),
+                                    schema = @Schema(implementation = ApiErrorResponse.class)
+                            )
+                    )
+            }
+    )
+    ResponseEntity<List<GetOrdineResponse>> getOrdiniCliente(
+            @Parameter(
+                    description = "Id del cliente",
+                    example = "1",
+                    required = true
+            )
+            @PathVariable Long clienteId
+    );
 
-    ResponseEntity<List<GetOrdineHistoryResponse>> getOrdineHistory(@PathVariable Long id);
+    @Operation(summary = "ADMIN Get Ordini Cliente", description =
+            "Endpoint esclusivo per gli ADMIN, usato per recuperare lo storico di un ordine")
+    @ApiResponses(
+            value = {
+                    @ApiResponse(
+                            responseCode = "200",
+                            description = "Ordini recuperati correttamente",
+                            content = @Content(
+                                    mediaType = MediaType.APPLICATION_JSON_VALUE,
+                                    examples = @ExampleObject(
+                                            """
+                                                [
+                                                      {
+                                                        "codiceOrdine": "cb0a629f4bba4a2e9c6a9900f50193",
+                                                        "descrizione": "Ordine con id 5 cambiato stato RICEVUTO->IN_LAVORAZIONE",
+                                                        "id": "6b11f080506de9acd6663c64",
+                                                        "operazione": "CAMBIO_STATO",
+                                                        "ordineId": 5,
+                                                        "statoNuovo": "IN_LAVORAZIONE",
+                                                        "statoPrecedente": "RICEVUTO",
+                                                        "timestamp": "2026-12-03T23:43:12.705",
+                                                        "username": "Mario"
+                                                      },
+                                                      {
+                                                        "codiceOrdine": "cb0a629f4bba4a2e9c6a9900f50193",
+                                                        "descrizione": "Ordine con id 5 annullato",
+                                                        "id": "6b11f6d65e4a2b0b8076aeb8",
+                                                        "operazione": "ANNULLAMENTO",
+                                                        "ordineId": 5,
+                                                        "statoNuovo": "ANNULLATO",
+                                                        "statoPrecedente": "IN_LAVORAZIONE",
+                                                        "timestamp": "2026-12-04T00:10:14.973",
+                                                        "username": "Mario"
+                                                      }
+                                                  ]
+                                            """
+                                    ),
+                                    schema = @Schema(type = "array", implementation = GetOrdineHistoryResponse.class)
+                            )
+                    )
+            }
+    )
+    ResponseEntity<List<GetOrdineHistoryResponse>> getOrdineHistory(
+            @Parameter(
+                    description = "Id del ordine",
+                    example = "1",
+                    required = true
+            )
+            @PathVariable Long id
+    );
 
+    @Operation(summary = "USER Get Ordini", description =
+            "Endpoint usato per recuperare tutti gli ordini associati allo user con cui si esegue la chiamata. " +
+                    "NOTA: per funzionare lo user deve avere username = email di un cliente esistente")
+    @ApiResponses(
+            value = {
+                    @ApiResponse(
+                            responseCode = "200",
+                            description = "Ordini recuperati correttamente",
+                            content = @Content(
+                                    mediaType = MediaType.APPLICATION_JSON_VALUE,
+                                    examples = @ExampleObject(
+                                            """
+                                                [
+                                                    {
+                                                        "cliente": {
+                                                          "Id": 6,
+                                                          "cognome": "Giallo",
+                                                          "nome": "Wario"
+                                                        },
+                                                        "codiceOrdine": "5903c43c1b2a450691218196e3adf2",
+                                                        "dataOrdine": "2026-12-03T17:28:14.750757",
+                                                        "id": 9,
+                                                        "prodotti": [
+                                                          {
+                                                            "nome": "Notebook",
+                                                            "prezzoUnitario": 899.9,
+                                                            "prodottoId": 1,
+                                                            "quantita": 2,
+                                                            "totaleRiga": 1799.8
+                                                          },
+                                                          {
+                                                            "nome": "Poco X3",
+                                                            "prezzoUnitario": 650.9,
+                                                            "prodottoId": 2,
+                                                            "quantita": 3,
+                                                            "totaleRiga": 1952.7
+                                                          }
+                                                        ],
+                                                        "stato": "SPEDITO",
+                                                        "totale": 3752.5
+                                                      }
+                                                  ]
+                                            """
+                                    ),
+                                    schema = @Schema(type = "array", implementation = GetOrdineResponse.class)
+                            )
+                    )
+            }
+    )
     ResponseEntity<List<GetOrdineResponse>> getUserOrdini(Authentication authentication);
 }
