@@ -445,7 +445,7 @@ public interface OrdiniApi {
                                                 ]
                                             """
                                     ),
-                                    schema = @Schema(implementation = OrdineEntity.OrdineStatoCountProjection.class)
+                                    schema = @Schema(type = "array", implementation = OrdineEntity.OrdineStatoCountProjection.class)
                             )
                     )
             }
