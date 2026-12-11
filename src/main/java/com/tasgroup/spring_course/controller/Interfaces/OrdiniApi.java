@@ -17,6 +17,7 @@ import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import jakarta.validation.Valid;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -429,4 +430,6 @@ public interface OrdiniApi {
     ResponseEntity<List<GetOrdineResponse>> getOrdiniCliente(@PathVariable Long clienteId);
 
     ResponseEntity<List<GetOrdineHistoryResponse>> getOrdineHistory(@PathVariable Long id);
+
+    ResponseEntity<List<GetOrdineResponse>> getUserOrdini(Authentication authentication);
 }

@@ -1,0 +1,111 @@
+[ {
+  "httpRequest" : {
+    "method" : "GET",
+    "path" : "/api/indirizzi/verifica",
+    "queryStringParameters" : {
+      "cap" : [ "20100" ]
+    }
+  },
+  "httpResponse" : {
+    "statusCode" : 200,
+    "headers" : {
+      "Content-Type" : [ "application/json" ]
+    },
+    "body" : {
+      "cap" : "20100",
+      "comune" : "Milano",
+      "valido" : true
+    }
+  },
+  "id" : "aa083bd7-2fc1-4f41-883b-d72fc10f41b2",
+  "priority" : 0,
+  "timeToLive" : {
+    "unlimited" : true
+  },
+  "times" : {
+    "unlimited" : true
+  }
+}, {
+  "httpRequest" : {
+    "method" : "GET",
+    "path" : "/api/indirizzi/verifica",
+    "queryStringParameters" : {
+      "cap" : [ "00000" ]
+    }
+  },
+  "httpResponse" : {
+    "statusCode" : 200,
+    "headers" : {
+      "Content-Type" : [ "application/json" ]
+    },
+    "body" : {
+      "cap" : "00000",
+      "comune" : null,
+      "valido" : false
+    }
+  },
+  "id" : "f50376a0-3deb-4d17-8376-a03debfd17b0",
+  "priority" : 0,
+  "timeToLive" : {
+    "unlimited" : true
+  },
+  "times" : {
+    "unlimited" : true
+  }
+}, {
+  "httpRequest" : {
+    "method" : "GET",
+    "path" : "/api/indirizzi/verifica",
+    "queryStringParameters" : {
+      "cap" : [ "99999" ]
+    }
+  },
+  "httpResponse" : {
+    "statusCode" : 500,
+    "headers" : {
+      "Content-Type" : [ "application/json" ]
+    },
+    "body" : {
+      "errore" : "Servizio temporaneamente non disponibile"
+    }
+  },
+  "id" : "a1527fef-e288-465a-927f-efe288765af2",
+  "priority" : 0,
+  "timeToLive" : {
+    "unlimited" : true
+  },
+  "times" : {
+    "unlimited" : true
+  }
+}, {
+  "httpRequest" : {
+    "method" : "GET",
+    "path" : "/api/indirizzi/verifica",
+    "queryStringParameters" : {
+      "cap" : [ "88888" ]
+    }
+  },
+  "httpResponse" : {
+    "statusCode" : 200,
+    "headers" : {
+      "Content-Type" : [ "application/json" ]
+    },
+    "body" : {
+      "cap" : "88888",
+      "comune" : "Test",
+      "valido" : true
+    },
+    "delay" : {
+      "timeUnit" : "SECONDS",
+      "value" : 5
+    }
+  },
+  "id" : "dba6e3e8-57fc-4fe1-a6e3-e857fc4fe160",
+  "priority" : 0,
+  "timeToLive" : {
+    "unlimited" : true
+  },
+  "times" : {
+    "unlimited" : true
+  }
+} ]

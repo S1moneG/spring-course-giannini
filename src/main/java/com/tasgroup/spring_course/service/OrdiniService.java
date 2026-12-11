@@ -245,4 +245,26 @@ public class OrdiniService {
         return ordineResponses;
     }
 
+    public List<GetOrdineResponse> getUserOrdini(String name) {
+        List<OrdineEntity> ordiniEntities;
+
+        ClienteEntity clienteEntity = clienteRepository.findByEmail(name).orElseThrow(
+                () -> new MyAppException(
+                        "Lo user attuale: " + name + " non ha un cliente associato. Creare un cliente con email = " + name,
+                        HttpStatus.NOT_FOUND)
+        );
+
+        ordiniEntities = ordiniRepository.findByClienteId(clienteEntity.getId());
+
+        List<GetOrdineResponse> ordiniResponse = new ArrayList<>();
+
+        if(!ordiniEntities.isEmpty()) {
+            for(OrdineEntity ordineEntity : ordiniEntities) {
+                GetOrdineResponse singleOrdineResponse = ordineMapper.createOrdineResponseMapper(ordineEntity);
+                ordiniResponse.add(singleOrdineResponse);
+            }
+        }
+
+        return ordiniResponse;
+    }
 }
