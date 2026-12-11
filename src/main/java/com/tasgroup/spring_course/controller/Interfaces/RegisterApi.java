@@ -2,7 +2,6 @@ package com.tasgroup.spring_course.controller.Interfaces;
 
 import com.tasgroup.spring_course.controller.advice.model.ApiErrorResponse;
 import com.tasgroup.spring_course.controller.model.GetAppUserResponse;
-import com.tasgroup.spring_course.controller.model.GetProdottoResponse;
 import com.tasgroup.spring_course.controller.model.RegisterRequest;
 import com.tasgroup.spring_course.controller.model.RegisterResponse;
 import io.swagger.v3.oas.annotations.Operation;
